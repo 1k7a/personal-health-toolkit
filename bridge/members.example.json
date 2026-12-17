@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "default_member": "self",
+  "layout": {
+    "name": "local_example",
+    "migration_status": "not_started",
+    "migration_note": "Example only. Copy this file to members.json and point each path at your own local archive.",
+    "archive_exclude": [
+      "99_归档",
+      ".secrets",
+      "exports",
+      "raw"
+    ]
+  },
+  "members": {
+    "self": {
+      "display_name": "本人",
+      "relation": "self",
+      "status": "active",
+      "connected": true,
+      "archive_root": "health-data/self",
+      "clinical_entry": "health-data/self/README.md",
+      "family_history_entry": "health-data/self/00_个人基本档案/个人基本档案.md",
+      "session": ".secrets/huawei-health/session.json",
+      "output": "exports/huawei-history",
+      "database": "exports/huawei-history/health.sqlite3",
+      "analysis_dir": "exports/huawei-history/analysis",
+      "sync_policy": "daily_incremental",
+      "read_policy": "default"
+    },
+    "dad": {
+      "display_name": "爸爸",
+      "relation": "father",
+      "status": "not_connected",
+      "connected": false,
+      "archive_root": "health-data/dad",
+      "clinical_entry": "health-data/dad/README.md",
+      "family_history_entry": null,
+      "session": ".secrets/huawei-health/session-dad.json",
+      "output": "exports/huawei-history-dad",
+      "database": "exports/huawei-history-dad/health.sqlite3",
+      "analysis_dir": "exports/huawei-history-dad/analysis",
+      "sync_policy": "on_demand_only",
+      "read_policy": "family_trigger"
+    },
+    "mom": {
+      "display_name": "妈妈",
+      "relation": "mother",
+      "status": "not_connected",
+      "connected": false,
+      "archive_root": "health-data/mom",
+      "clinical_entry": "health-data/mom/README.md",
+      "family_history_entry": null,
+      "session": ".secrets/huawei-health/session-mom.json",
+      "output": "exports/huawei-history-mom",
+      "database": "exports/huawei-history-mom/health.sqlite3",
+      "analysis_dir": "exports/huawei-history-mom/analysis",
+      "sync_policy": "on_demand_only",
+      "read_policy": "family_trigger"
+    }
+  },
+  "routing": {
+    "default_scope": [
+      "self"
+    ],
+    "explicit_family_terms": [
+      "爸爸",
+      "妈妈",
+      "父亲",
+      "母亲",
+      "父母",
+      "家人",
+      "全家",
+      "老人"
+    ],
+    "family_history_terms": [
+      "家族史",
+      "遗传",
+      "家族性",
+      "早发",
+      "兄弟",
+      "姐妹"
+    ],
+    "shared_risk_metrics": [
+      "blood_pressure",
+      "fasting_glucose",
+      "hba1c",
+      "lipid_profile",
+      "bmi",
+      "waist_circumference",
+      "sleep_apnea",
+      "kidney_function",
+      "urine_protein",
+      "family_cancer_history"
+    ],
+    "max_read": {
+      "self_default_files": 3,
+      "family_default_files": 2,
+      "family_metric_rows": 60,
+      "raw_documents": "on_request_only"
+    },
+    "sync": {
+      "self": "daily_incremental",
+      "family": "on_demand_only",
+      "concurrency": "serial_per_member"
+    }
+  },
+  "output_labels": {
+    "self": "【本人】",
+    "family": "【{display_name}｜华为数据截至 {last_sync}】",
+    "family_history": "【家族史｜本人档案自述】",
+    "not_connected": "【{display_name}｜档案未接入】"
+  }
+}

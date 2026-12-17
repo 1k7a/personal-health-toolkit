@@ -1,0 +1,36 @@
+# Local credentials and exported data: never commit.
+.secrets/
+exports/
+.local/
+.venv/
+__pycache__/
+*.pyc
+raw/
+
+# Local research checkouts are not part of this repository. The runnable
+# upstream snapshot is pinned under vendor/ as a submodule.
+research/
+
+# Private health archives and machine-specific helper files.
+00_家庭健康总览/
+01_本人/
+02_爸爸/
+03_妈妈/
+health-data/
+medical_exams/
+HEALTH_DATA.md
+FEASIBILITY.md
+_china-pca.json
+magpie_*
+
+# The real member registry is local-only. Copy members.example.json.
+bridge/members.json
+
+# Original documents and databases stay local.
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.dicom
+*.sqlite3
+*.db

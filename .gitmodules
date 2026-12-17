@@ -1,0 +1,3 @@
+[submodule "vendor/huawei-health-cloud-export"]
+	path = vendor/huawei-health-cloud-export
+	url = https://github.com/Ithrael/huawei-health-cloud-export.git

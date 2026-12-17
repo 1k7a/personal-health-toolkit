@@ -1,0 +1,11 @@
+{
+  "name": "personal-health-toolkit",
+  "private": true,
+  "description": "Local-first Huawei Health data bridge and dashboard toolkit",
+  "scripts": {
+    "test": "python -m unittest discover -s bridge/tests -v"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

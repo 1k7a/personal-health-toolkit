@@ -1,0 +1,2 @@
+# The bridge uses only the Python standard library; keep this file as the
+# install hook for optional local tooling added by contributors.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人健康档案与华为同步"
+  short_description: "同步华为健康并整合体检、门诊与年度报告"
+  default_prompt: "使用 $huawei-personal-health：我已登录华为云，请同步增量数据，并结合我的本地健康档案更新个人健康报告。"
