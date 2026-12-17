@@ -46,14 +46,9 @@ L3 原件：PDF/JPG/SQLite，仅核对关键值或用户明确要求
 
 脚本不读取或打印 `.secrets`、UID、access token、refresh token、原始响应、完整 SQLite 或 `raw\`。电脑端读取的是已同步到华为云的数据，不需要连接手机或 ADB。登录窗口完成后自动关闭属于正常流程；refresh token 失效时仍需用户重新登录，不能承诺永久免登录。
 
-## 就诊看板与手机携带
+## 可选：就诊看板与手机携带
 
-当用户要求“更新看板”“给医生看”“手机上看”或整理后的数据需要交付时，按下面的顺序处理。看板是派生视图，不是事实源；事实仍以 `exports\health-dashboard\` 的 CSV 底账和原始报告为准。
-
-1. 先确保证据与映射通过验证：运行 `exports\health-dashboard\build_evidence_index.py`、`build_migration_map.py`、`validate_health_data.py`，要求 `overall=pass`；有 `unresolved`、哈希不一致或关键事实失败时不能交付。
-2. 重建看板、医生版 PDF 和各页签 PNG。源文件在 `exports\health-dashboard\`，手机离线包在 `exports\health-mobile\`；具体命令见 [workflow.md](references/workflow.md#就诊看板与手机携带)。
-3. 手机端优先发 `health-visit-report.pdf`；微信快速看图发 PNG；交互版 `health-visit-report-standalone.html` 用手机浏览器打开。不要把个人健康资料放到公开网页或公开网盘。
-4. 每次生成后检查：5 个页签、无 page/console error、PDF 有页脚、最新日期和标本类型正确、P1/P2/P3 未变。没有重新生成 PDF 时，不要声称手机端已更新。
+本仓库只负责数据同步和基线分析，不包含个人看板工程。如果你另有本地看板工程，可以把派生产物放在 `exports\health-mobile\`，并把 PDF 或截图发到手机；不要提交个人健康资料，也不要上传到公开网页或公开网盘。没有该工程时，跳过本节，直接使用 `personal_baseline.json`、`latest_28d.csv` 和 Markdown 报告。
 
 ## 给 personal agent 的数据口径
 

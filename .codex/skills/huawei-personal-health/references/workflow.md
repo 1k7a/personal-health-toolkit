@@ -41,34 +41,11 @@ pwsh -NoProfile -File .\.codex\skills\huawei-personal-health\scripts\update_and_
 
 当前报告默认排除数据库最新的一天，避免把未结束日期当成完整日。睡眠主会话、午睡、稳健异常基线和相关分析口径以项目内的 `HEALTH_DATA.md` 与报告附录为准。
 
-## 就诊看板与手机携带
+## 可选：就诊看板与手机携带
 
-看板是派生视图，不替代 `exports\health-dashboard\labs.csv`、`problems.csv` 和原始报告。更新顺序：
+本仓库不包含个人看板工程。如果你另有本地看板或 PDF 渲染工程，可以把派生结果放到 `exports\health-mobile\`，再通过本机 USB、AirDrop、微信文件传输助手或 OneDrive 等私有渠道发到手机。不要把个人健康资料上传到公开网页、公开网盘或公开 GitHub。
 
-1. 先跑证据索引、迁移映射和验证；任何 `unresolved`、哈希不一致或关键事实失败都不能交付。
-2. 重建医生版看板、PDF 和页签截图。
-3. 把 PDF 和截图放进 `exports\health-mobile\`，手机端优先看 PDF，不依赖本机路径或网络。
-
-PowerShell 参考命令：
-
-```powershell
-$env:PYTHONIOENCODING='utf-8'
-python exports\health-dashboard\build_evidence_index.py
-python exports\health-dashboard\build_migration_map.py
-python exports\health-dashboard\validate_health_data.py
-python exports\health-dashboard\build_dashboard.py `
-  --out exports\health-dashboard\health-visit-dashboard.html `
-  --json-out exports\health-dashboard\dashboard_data.json `
-  --viz-dir <可视化输出目录>
-```
-
-然后使用项目的 `render.py` 生成 iframe 预览，再运行 `capture_dashboard.js`。`capture_dashboard.js` 依赖 Playwright；本机模块通常在 `.local\browser\node_modules`，需要时设置 `NODE_PATH`。输出应至少包含：
-
-- `health-visit-report.pdf`：给医生的离线版，优先发到手机。
-- `health-visit-report-standalone.html`：无网络时可打开的交互版。
-- `renal.png`、`hepatobiliary.png`、`cardio.png`、`problems.png`：微信/相册快速查看。
-
-`exports\health-mobile\` 只是手机副本，原始 PDF/JPG 和底账仍保留在原位置。不要把个人健康资料上传到公开网页、公开网盘或公开 GitHub；手机传输优先使用本机 USB、AirDrop、微信文件传输助手、OneDrive 等私有渠道。
+没有看板工程时，直接使用 `exports\huawei-history\analysis\personal_baseline.json`、`latest_28d.csv` 和 Markdown 报告即可。
 
 ## 数据范围路由
 
