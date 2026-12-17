@@ -65,6 +65,37 @@ pwsh -NoProfile -File .\.codex\skills\huawei-personal-health\scripts\update_and_
 - `.codex/skills/huawei-personal-health/`：可重复调用的个人健康 skill 与通用规则。
 - `vendor/huawei-health-cloud-export/`：上游接口实现的固定提交，作为 Git submodule 引入。
 
+## 数据流与隐私边界
+
+```mermaid
+flowchart LR
+    subgraph Private["私有区（本机或私有备份，永不进公开 Git）"]
+        S["华为会话<br/>.secrets/session.json"]
+        E["导出数据<br/>exports/huawei-history<br/>SQLite + CSV"]
+        A["健康档案<br/>Markdown + 原始 PDF/JPG"]
+        M["bridge/members.json<br/>本机路径注册表"]
+    end
+    subgraph Public["公开仓库（只有代码与通用文档）"]
+        B["bridge/<br/>同步与分析"]
+        K[".codex/skills/<br/>通用规则"]
+        X["members.example.json"]
+    end
+    H["华为运动健康云"]
+    R["个人报告 / 就诊包"]
+    H -->|OAuth 只读| S
+    S --> E
+    B -->|增量同步| E
+    E -->|趋势与基线| R
+    A -->|证据与问题清单| R
+    M -->|路径路由| B
+    X -.->|复制为| M
+    K --> B
+```
+
+公开仓库只保存代码、测试和通用规则。健康档案、原始报告、数据库、会话文件和本机路径注册表都只存在于私有区；派生报告也只保存在本机或你控制的私有存储中。
+
+跨电脑安装、迁移和备份清单见 [docs/cross-device-setup.md](docs/cross-device-setup.md)。
+
 ## 隐私边界
 
 - `.secrets/`、`exports/`、`raw/`、`research/`、`medical_exams/` 和健康档案目录默认不入 Git。
