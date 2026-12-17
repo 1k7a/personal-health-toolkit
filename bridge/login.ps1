@@ -14,9 +14,12 @@ if (-not $Node) {
     throw "未找到 Node.js。请先安装 Node.js LTS。"
 }
 
-$NodePath = Join-Path $Root ".local\browser\node_modules"
-if (-not (Test-Path (Join-Path $NodePath "playwright"))) {
-    throw "未找到 Playwright。请在项目根目录执行：npm install --prefix .local/browser playwright --ignore-scripts"
+$NodePath = @(
+    (Join-Path $Root ".local\browser\node_modules"),
+    (Join-Path $Root "node_modules")
+) | Where-Object { Test-Path (Join-Path $_ "playwright") } | Select-Object -First 1
+if (-not $NodePath) {
+    throw "未找到 Playwright。请在项目根目录执行：npm install; npx playwright install chromium"
 }
 
 $env:NODE_PATH = $NodePath

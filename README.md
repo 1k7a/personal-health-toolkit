@@ -27,6 +27,8 @@ git clone --recurse-submodules https://github.com/1k7a/personal-health-toolkit.g
 cd personal-health-toolkit
 python -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
+npm install
+npx playwright install chromium
 Copy-Item .\bridge\members.example.json .\bridge\members.json
 ```
 

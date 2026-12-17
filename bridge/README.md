@@ -10,6 +10,8 @@
 在项目根目录执行：
 
 ```powershell
+npm install
+npx playwright install chromium
 .\bridge\login.ps1
 ```
 
